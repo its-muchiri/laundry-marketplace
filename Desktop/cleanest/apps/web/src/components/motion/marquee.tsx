@@ -30,7 +30,7 @@ export function Marquee({
     >
       <div
         className={cn(
-          'flex w-max items-baseline gap-12 pr-12',
+          'flex w-max items-baseline gap-10 pr-10',
           !reduce &&
             `animate-marquee hover:[animation-play-state:paused]`
         )}
@@ -39,7 +39,7 @@ export function Marquee({
         {row.map((item, i) => (
           <span
             key={i}
-            className="display-tight text-2xl italic whitespace-nowrap text-on-dark-muted sm:text-3xl"
+            className="display-tight text-title2 italic whitespace-nowrap text-label-secondary sm:text-xl"
           >
             {item}
           </span>

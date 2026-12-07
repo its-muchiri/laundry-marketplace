@@ -12,26 +12,26 @@ export function SiteHeader() {
   return (
     <GlassNavbar>
       <nav
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3"
         aria-label="Main navigation"
       >
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <div className="relative h-8 w-8 overflow-hidden rounded-lg">
+          <div className="relative h-9 w-9 overflow-hidden rounded-md">
             <Image src={brand.logo} alt={`${brand.name} logo`} fill className="object-cover" />
           </div>
-          <span className="text-xl font-bold tracking-tight">{brand.name}</span>
+          <span className="text-xl font-bold tracking-tight text-label">{brand.name}</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden md:flex items-center gap-5">
           <Link
             href="/providers"
-            className="text-foreground-muted hover:text-primary-strong font-medium"
+            className="text-label-muted hover:text-label font-medium"
           >
             {brand.nav.providers}
           </Link>
           <Link
             href="/how-it-works"
-            className="text-foreground-muted hover:text-primary-strong font-medium"
+            className="text-label-muted hover:text-label font-medium"
           >
             {brand.nav.howItWorks}
           </Link>

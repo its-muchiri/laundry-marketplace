@@ -27,9 +27,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
-      className={cn('btn-secondary p-2 rounded-lg', className)}
+      className={cn('btn-secondary p-3 rounded-md', className)}
     >
-      {light ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+      {light ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
     </button>
   );
 }

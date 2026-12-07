@@ -57,7 +57,7 @@ export function GlassNavbar({ children }: GlassNavbarProps) {
         )}
       >
         <Link href="/" className="flex items-center gap-3">
-          <span className="relative h-8 w-8 overflow-hidden rounded-editorial">
+          <span className="relative h-9 w-9 overflow-hidden rounded-editorial">
             <Image
               src={brand.logo}
               alt={`${brand.name} logo`}
@@ -65,7 +65,7 @@ export function GlassNavbar({ children }: GlassNavbarProps) {
               className="object-cover"
             />
           </span>
-          <span className="display-tight text-xl tracking-tight text-on-dark">
+          <span className="display-tight text-xl tracking-tight text-label">
             {brand.name}
           </span>
         </Link>
@@ -73,13 +73,13 @@ export function GlassNavbar({ children }: GlassNavbarProps) {
         <div className="hidden items-center gap-8 md:flex">
           <Link
             href="/providers"
-            className="link-underline label-mono text-on-dark-muted hover:text-on-dark"
+            className="link-underline label-mono text-label-muted hover:text-label"
           >
             {brand.nav.providers}
           </Link>
           <Link
             href="/how-it-works"
-            className="link-underline label-mono text-on-dark-muted hover:text-on-dark"
+            className="link-underline label-mono text-label-muted hover:text-label"
           >
             {brand.nav.howItWorks}
           </Link>

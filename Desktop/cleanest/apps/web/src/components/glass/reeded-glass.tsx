@@ -17,10 +17,9 @@ interface ReededGlassProps {
 const tints = {
   none: 'transparent',
   champagne:
-    'linear-gradient(180deg, rgba(200,169,106,.16), rgba(200,169,106,.04))',
-  sage: 'linear-gradient(180deg, rgba(127,181,174,.16), rgba(127,181,174,.04))',
-  midnight:
-    'linear-gradient(180deg, rgba(19,29,49,.65), rgba(19,29,49,.35))',
+    'linear-gradient(180deg, rgba(var(--accent) / .16), rgba(var(--accent) / .04))',
+  sage: 'linear-gradient(180deg, rgba(var(--secondary) / .16), rgba(var(--secondary) / .04))',
+  midnight: 'linear-gradient(180deg, rgba(var(--background) / .65), rgba(var(--background) / .35))',
 };
 
 export function ReededGlass({

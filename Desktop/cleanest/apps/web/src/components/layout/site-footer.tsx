@@ -32,24 +32,24 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy text-navy-foreground py-12">
+    <footer className="bg-background text-label py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="relative h-8 w-8 overflow-hidden rounded-lg">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="relative h-9 w-9 overflow-hidden rounded-md">
                 <Image src={brand.logo} alt={`${brand.name} logo`} fill className="object-cover" />
               </div>
-              <span className="text-xl font-bold">{brand.name}</span>
+              <span className="text-xl font-bold tracking-tight text-label">{brand.name}</span>
             </div>
-            <p className="text-navy-foreground/70 text-sm mb-4">{brand.tagline}.</p>
-            <ul className="space-y-2 text-navy-foreground/70 text-sm">
+            <p className="text-label-secondary mb-4">{brand.tagline}.</p>
+            <ul className="space-y-2 text-label-secondary">
               <li>
                 <a
                   href={brand.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-navy-foreground underline underline-offset-2"
+                  className="hover:text-label underline underline-offset-2"
                 >
                   WhatsApp {brand.contact.whatsapp}
                 </a>
@@ -59,7 +59,7 @@ export function SiteFooter() {
                   href={brand.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-navy-foreground underline underline-offset-2"
+                  className="hover:text-label underline underline-offset-2"
                 >
                   @{brand.contact.instagram}
                 </a>
@@ -68,11 +68,11 @@ export function SiteFooter() {
           </div>
           {columns.map((column) => (
             <div key={column.heading}>
-              <h4 className="font-semibold mb-4">{column.heading}</h4>
-              <ul className="space-y-2 text-navy-foreground/70 text-sm">
+              <h4 className="font-semibold mb-4 text-label">{column.heading}</h4>
+              <ul className="space-y-2 text-label-secondary">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="hover:text-navy-foreground">
+                    <Link href={link.href} className="hover:text-label">
                       {link.label}
                     </Link>
                   </li>
@@ -81,7 +81,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="border-t border-navy-soft mt-8 pt-8 text-center text-navy-foreground/70 text-sm">
+        <div className="border-t border-separator mt-8 pt-8 text-center text-label-secondary">
           <p>{brand.copyright()}</p>
         </div>
       </div>

@@ -24,8 +24,8 @@ export function GlowOrbs({ className, variant = 'dark' }: GlowOrbsProps) {
         style={{
           background:
             variant === 'dark'
-              ? 'radial-gradient(circle at center, rgba(200,169,106,.20) 0%, transparent 62%)'
-              : 'radial-gradient(circle at center, rgba(200,169,106,.26) 0%, transparent 62%)',
+              ? 'radial-gradient(circle at center, rgba(var(--accent) / .20) 0%, transparent 62%)'
+              : 'radial-gradient(circle at center, rgba(var(--accent) / .26) 0%, transparent 62%)',
           ['--orb-duration' as string]: '52s',
         }}
       />
@@ -37,8 +37,8 @@ export function GlowOrbs({ className, variant = 'dark' }: GlowOrbsProps) {
         style={{
           background:
             variant === 'dark'
-              ? 'radial-gradient(circle at center, rgba(127,181,174,.14) 0%, transparent 60%)'
-              : 'radial-gradient(circle at center, rgba(127,181,174,.20) 0%, transparent 60%)',
+              ? 'radial-gradient(circle at center, rgba(var(--secondary) / .14) 0%, transparent 60%)'
+              : 'radial-gradient(circle at center, rgba(var(--secondary) / .20) 0%, transparent 60%)',
           ['--orb-duration' as string]: '38s',
         }}
       />
@@ -50,8 +50,8 @@ export function GlowOrbs({ className, variant = 'dark' }: GlowOrbsProps) {
         style={{
           background:
             variant === 'dark'
-              ? 'radial-gradient(circle at center, rgba(58,90,160,.22) 0%, transparent 60%)'
-              : 'radial-gradient(circle at center, rgba(200,169,106,.16) 0%, transparent 60%)',
+              ? 'radial-gradient(circle at center, rgba(var(--background) / .22) 0%, transparent 60%)'
+              : 'radial-gradient(circle at center, rgba(var(--background) / .16) 0%, transparent 60%)',
           ['--orb-duration' as string]: '60s',
         }}
       />

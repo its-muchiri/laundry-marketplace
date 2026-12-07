@@ -46,10 +46,10 @@ export function GlassCard({
       {sheen && (
         <span
           aria-hidden="true"
-          className="sheen pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-normal"
+          className="sheen pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-200"
           style={{
             background:
-              'radial-gradient(240px circle at var(--sheen-x, 20%) var(--sheen-y, 20%), rgba(255,255,255,.18), transparent 60%)',
+              'radial-gradient(240px circle at var(--sheen-x, 20%) var(--sheen-y, 20%), rgba(255,255,255,.12), transparent 50%)',
           }}
         />
       )}

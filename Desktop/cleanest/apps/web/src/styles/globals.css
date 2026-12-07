@@ -4,7 +4,8 @@
 
 @layer base {
   /* Atelier tokens — dark first, light variant via .light on <html> */
-  :root {
+:root {
+    /* Brand Layer - Keep existing brand colours for identity */
     --ink: 11 18 32;
     --midnight: 19 29 49;
     --ivory: 246 242 234;
@@ -13,49 +14,84 @@
     --champagne-soft: 230 211 163;
     --sage: 127 181 174;
 
-    --on-dark: 243 239 230;
-    --on-dark-muted: 243 239 230;
+    /* Usability Layer - HIG Semantic Colours */
+    --label: 243 239 230; /* Primary text */
+    --secondaryLabel: 243 239 230; /* Secondary text */
+    --tertiaryLabel: 243 239 230; /* Tertiary text */
+    --quaternaryLabel: 243 239 230; /* Quaternary text */
+    --separator: rgba(255, 255, 255, 0.2); /* Separators */
+    --background: 11 18 32; /* Background */
+    --groupedBackground: 19 29 49; /* Grouped background */
+    --accent: 200 169 106; /* Accent for interactive elements (champagne) */
+    --success: 127 181 174; /* Success */
+    --warning: 200 169 106; /* Warning */
+    --destructive: 200 110 106; /* Destructive/error */
+
+    /* Text colours on light backgrounds */
     --on-light: 17 24 39;
     --on-light-muted: 91 101 119;
 
+    /* Hairlines */
     --hairline-dark: rgba(255, 255, 255, 0.14);
     --hairline-light: rgba(17, 24, 39, 0.14);
 
-    --success: 127 181 174;
-    --warning: 200 169 106;
-    --error: 200 110 106;
-
+    /* Radii */
     --radius-editorial: 4px;
     --radius-glass: 24px;
+    --radius-card: 12px; /* For cards */
+    --radius-input: 8px; /* For inputs */
+    --radius-button: 8px; /* For buttons */
 
+    /* Blur effects */
     --blur-glass: 18px;
     --reeded-blur: 22px;
     --rib: 12px;
     --rib-a: 7px;
 
-    --duration-fast: 300ms;
-    --duration-normal: 500ms;
-    --duration-slow: 900ms;
+    /* Motion & Animation */
+    --duration-fast: 120ms; /* HIG: 200-500ms for transitions, using faster for responsiveness */
+    --duration-normal: 180ms; /* HIG: 200-500ms for transitions */
+    --duration-slow: 240ms; /* HIG: 200-500ms for transitions */
     --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     --spring-stiffness: 260;
     --spring-damping: 28;
 
     color-scheme: dark;
-  }
+}
 
-  html.light {
+html.light {
+    /* Brand Layer - Keep existing brand colours for identity (inverted) */
     --ink: 246 242 234;
     --midnight: 236 230 218;
     --ivory: 11 18 32;
     --bone: 19 29 49;
-    --on-dark: 17 24 39;
-    --on-dark-muted: 91 101 119;
-    --on-light: 243 239 230;
-    --on-light-muted: 243 239 230;
+    --champagne: 200 169 106;
+    --champagne-soft: 230 211 163;
+    --sage: 127 181 174;
+
+    /* Usability Layer - HIG Semantic Colours (light mode) */
+    --label: 17 24 39; /* Primary text */
+    --secondaryLabel: 17 24 39; /* Secondary text */
+    --tertiaryLabel: 17 24 39; /* Tertiary text */
+    --quaternaryLabel: 17 24 39; /* Quaternary text */
+    --separator: rgba(17, 24, 39, 0.2); /* Separators */
+    --background: 246 242 234; /* Background */
+    --groupedBackground: 236 230 218; /* Grouped background */
+    --accent: 200 169 106; /* Accent for interactive elements (champagne) */
+    --success: 127 181 174; /* Success */
+    --warning: 200 169 106; /* Warning */
+    --destructive: 200 110 106; /* Destructive/error */
+
+    /* Text colours on dark backgrounds */
+    --on-dark: 243 239 230;
+    --on-dark-muted: 243 239 230;
+
+    /* Hairlines */
     --hairline-dark: rgba(17, 24, 39, 0.14);
     --hairline-light: rgba(255, 255, 255, 0.14);
+
     color-scheme: light;
-  }
+}
 
   @media (max-width: 640px) {
     :root {
@@ -72,32 +108,32 @@
     scroll-behavior: auto;
   }
 
-  body {
-    background-color: rgb(var(--ink));
-    color: rgb(var(--on-dark));
+body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--label));
     font-family: Geist, system-ui, sans-serif;
     font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-  }
+}
 
-  ::selection {
-    background: rgb(var(--champagne) / 0.35);
-    color: rgb(var(--ink));
-  }
+::selection {
+    background: rgb(var(--accent) / 0.25);
+    color: rgb(var(--label));
+}
 
-  *:focus-visible {
+*:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 1px rgb(var(--ink)),
-      0 0 0 3px rgb(var(--champagne));
-  }
+      0 0 0 1px rgb(var(--label)),
+      0 0 0 3px rgb(var(--accent) / 0.5);
+}
 
-  html.light *:focus-visible {
+html.light *:focus-visible {
     box-shadow:
-      0 0 0 1px rgb(var(--ivory)),
-      0 0 0 3px rgb(var(--champagne));
-  }
+      0 0 0 1px rgb(var(--label)),
+      0 0 0 3px rgb(var(--accent) / 0.5);
+}
 }
 
 @layer components {
@@ -143,19 +179,84 @@
     border: 0;
   }
 
-  .fig-caption {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(243, 239, 230, 0.45);
-  }
-  html.light .fig-caption,
-  .on-light .fig-caption {
-    color: rgba(91, 101, 119, 0.75);
-  }
+   .fig-caption {
+     font-family: 'Geist Mono', ui-monospace, monospace;
+     font-size: 11px;
+     letter-spacing: 0.1em;
+     text-transform: uppercase;
+     color: rgba(243, 239, 230, 0.45);
+   }
+   html.light .fig-caption,
+   .on-light .fig-caption {
+     color: rgba(91, 101, 119, 0.75);
+   }
 
-  /* ---------- glass ---------- */
+   /* ---------- HIG Type Scale ---------- */
+   .text-large-title {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 2.25rem; /* 36px */
+     font-weight: 600;
+     line-height: 1.1;
+     letter-spacing: -0.02em;
+   }
+   .text-title1 {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 2rem; /* 32px */
+     font-weight: 600;
+     line-height: 1.1;
+     letter-spacing: -0.01em;
+   }
+   .text-title2 {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 1.75rem; /* 28px */
+     font-weight: 600;
+     line-height: 1.1;
+     letter-spacing: -0.01em;
+   }
+   .text-title3 {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 1.5rem; /* 24px */
+     font-weight: 500;
+     line-height: 1.1;
+   }
+   .text-headline {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 1.3125rem; /* 21px */
+     font-weight: 600;
+     line-height: 1.2;
+   }
+   .text-body {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 1.125rem; /* 18px */
+     font-weight: 400;
+     line-height: 1.4;
+   }
+   .text-callout {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 1.125rem; /* 18px */
+     font-weight: 400;
+     line-height: 1.4;
+   }
+   .text-subheadline {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 1rem; /* 16px */
+     font-weight: 600;
+     line-height: 1.2;
+   }
+   .text-footnote {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 0.875rem; /* 14px */
+     font-weight: 400;
+     line-height: 1.3;
+   }
+   .text-caption {
+     font-family: Geist, system-ui, sans-serif;
+     font-size: 0.8125rem; /* 13px */
+     font-weight: 400;
+     line-height: 1.2;
+   }
+
+   /* ---------- glass ---------- */
   .glass {
     position: relative;
     border-radius: var(--radius-glass);
@@ -462,16 +563,16 @@ html[data-power='low'] .glass-light {
   -webkit-backdrop-filter: none;
 }
 html[data-power='low'] .glass {
-  background: rgba(19, 29, 49, 0.95);
+  background: rgba(var(--background) / 0.95);
 }
 html[data-power='low'] .glass-light {
-  background: rgba(246, 242, 234, 0.97);
+  background: rgba(var(--groupedBackground) / 0.97);
 }
 html[data-power='low'] .reeded::before {
   display: none;
 }
 html[data-power='low'] .reeded {
-  background: rgba(19, 29, 49, 0.95);
+  background: rgba(var(--background) / 0.95);
 }
 html[data-power='low'] .orb,
 html[data-power='low'] .sheen,
@@ -497,15 +598,15 @@ html[data-power='low'] .ambient-shimmer {
     -webkit-backdrop-filter: none;
   }
   .glass {
-    background: rgba(19, 29, 49, 0.95);
+    background: rgba(var(--background) / 0.95);
   }
   .glass-light {
-    background: rgba(246, 242, 234, 0.97);
+    background: rgba(var(--groupedBackground) / 0.97);
   }
   .reeded::before {
     display: none;
   }
   .reeded {
-    background: rgba(19, 29, 49, 0.95);
+    background: rgba(var(--background) / 0.95);
   }
 }

@@ -23,7 +23,7 @@ export function ScrollProgress() {
   return (
     <span
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[90] h-px origin-left bg-champagne"
+      className="fixed inset-x-0 top-0 z-[90] h-px origin-left bg-accent"
       style={{ transform: `scaleX(${progress})` }}
     />
   );

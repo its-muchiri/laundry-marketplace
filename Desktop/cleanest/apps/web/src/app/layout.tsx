@@ -44,30 +44,30 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <meta name="theme-color" content="#0B1220" />
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-screen bg-ink text-on-dark font-sans">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded focus:bg-champagne focus:px-4 focus:py-2 focus:font-medium focus:text-ink"
-        >
-          Skip to content
-        </a>
+       <head>
+         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+         <meta name="theme-color" content="rgb(var(--background))" />
+         <link
+           rel="preconnect"
+           href="https://fonts.googleapis.com"
+         />
+         <link
+           rel="preconnect"
+           href="https://fonts.gstatic.com"
+           crossOrigin="anonymous"
+         />
+         <link
+           href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap"
+           rel="stylesheet"
+         />
+       </head>
+       <body className="min-h-screen bg-background text-label font-sans">
+         <a
+           href="#main"
+           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded focus:bg-label-secondary focus:px-4 focus:py-2 focus:font-medium focus:text-label"
+         >
+           Skip to content
+         </a>
         <ScrollProgress />
         <MotionProvider>{children}</MotionProvider>
       </body>

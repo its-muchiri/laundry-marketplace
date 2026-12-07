@@ -29,11 +29,11 @@ export function ProcessLine({ children, className }: ProcessLineProps) {
     <div ref={ref} className={cn('relative', className)}>
       <span
         aria-hidden="true"
-        className="absolute bottom-0 left-[13px] top-0 w-px bg-[var(--hairline-light)]"
+        className="absolute bottom-0 left-[13px] top-0 w-px bg-separator"
       />
       <m.span
         aria-hidden="true"
-        className="absolute bottom-0 left-[13px] top-0 w-px bg-champagne"
+        className="absolute bottom-0 left-[13px] top-0 w-px bg-accent"
         style={reduce ? undefined : { scaleY }}
       />
       {children}
@@ -63,10 +63,10 @@ export function ProcessStep({
       <span
         aria-hidden="true"
         className={cn(
-          'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] transition-colors duration-slow',
+          'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] transition-colors duration-200',
           inView
-            ? 'border-champagne bg-champagne text-ink'
-            : 'border-[var(--hairline-light)] bg-ivory text-on-light-muted'
+            ? 'border-accent bg-accent text-label'
+            : 'border-separator bg-surface-raised text-label-secondary'
         )}
       >
         {index}
@@ -74,21 +74,21 @@ export function ProcessStep({
       <div className="pt-0.5">
         <p
           className={cn(
-            'label-mono mb-2 transition-colors duration-slow',
-            inView ? 'text-champagne' : 'text-on-light-muted'
+            'label-mono mb-2 transition-colors duration-200',
+            inView ? 'text-accent' : 'text-label-secondary'
           )}
         >
           Step {index}
         </p>
         <h3
           className={cn(
-            'display-tight text-3xl tracking-tight transition-colors duration-slow',
-            inView ? 'text-on-light' : 'text-on-light-muted'
+            'display-tight text-title2 tracking-tight transition-colors duration-200',
+            inView ? 'text-label' : 'text-label-secondary'
           )}
         >
           {title}
         </h3>
-        <p className="mt-2 max-w-md text-on-light-muted">
+        <p className="mt-2 max-w-md text-label-secondary">
           {description}
         </p>
       </div>
@@ -98,7 +98,7 @@ export function ProcessStep({
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-          className="absolute -left-1.5 top-1.5 h-10 w-10 rounded-full border border-champagne/40"
+          className="absolute -left-1.5 top-1.5 h-10 w-10 rounded-full border border-accent/40"
         />
       )}
     </li>

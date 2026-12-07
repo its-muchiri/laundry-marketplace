@@ -20,7 +20,7 @@ export function MobileMenu() {
       <SheetTrigger asChild>
         <button
           type="button"
-          className="btn-secondary p-2 rounded-lg md:hidden"
+          className="btn-secondary p-2 rounded-md md:hidden"
           aria-label="Open menu"
         >
           <Menu className="h-5 w-5" />
@@ -28,18 +28,18 @@ export function MobileMenu() {
       </SheetTrigger>
       <SheetContent side="bottom" className="h-[85vh] sm:h-auto">
         <SheetTitle className="sr-only">Site menu</SheetTitle>
-        <nav className="flex flex-col p-6" aria-label="Mobile navigation">
+        <nav className="flex flex-col p-5" aria-label="Mobile navigation">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="py-4 text-lg font-medium border-b border-border"
+              className="py-4 text-base font-medium border-b border-separator"
             >
               {link.label}
             </Link>
           ))}
-          <div className="flex gap-3 mt-6">
+          <div className="flex gap-4 mt-6">
             <Link
               href="/login"
               onClick={() => setOpen(false)}

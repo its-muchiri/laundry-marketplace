@@ -23,9 +23,9 @@ module.exports = {
         warning: 'rgb(var(--warning) / <alpha-value>)',
         error: 'rgb(var(--error) / <alpha-value>)',
 
-        background: 'rgb(var(--ink) / <alpha-value>)',
+        background: 'rgb(var(--background) / <alpha-value>)',
         'background-light': 'rgb(var(--ivory) / <alpha-value>)',
-        foreground: 'rgb(var(--on-dark) / <alpha-value>)',
+        foreground: 'rgb(var(--label) / <alpha-value>)',
         'foreground-light': 'rgb(var(--on-light) / <alpha-value>)',
         muted: 'rgb(var(--midnight) / <alpha-value>)',
         'muted-light': 'rgb(var(--bone) / <alpha-value>)',
@@ -54,6 +54,15 @@ module.exports = {
         'card-foreground': 'rgb(var(--on-dark) / <alpha-value>)',
         'card-foreground-light': 'rgb(var(--on-light) / <alpha-value>)',
 
+        // HIG Semantic Tokens
+        label: 'rgb(var(--label) / <alpha-value>)',
+        'label-secondary': 'rgb(var(--secondaryLabel) / <alpha-value>)',
+        'label-tertiary': 'rgb(var(--tertiaryLabel) / <alpha-value>)',
+        'label-quaternary': 'rgb(var(--quaternaryLabel) / <alpha-value>)',
+        separator: 'rgb(var(--separator) / <alpha-value>)',
+        groupedBackground: 'rgb(var(--groupedBackground) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+
         border: 'var(--hairline-dark)',
         'border-light': 'var(--hairline-light)',
         input: 'var(--hairline-dark)',
@@ -63,6 +72,9 @@ module.exports = {
       borderRadius: {
         editorial: 'var(--radius-editorial)',
         glass: 'var(--radius-glass)',
+        card: 'var(--radius-card)',
+        input: 'var(--radius-input)',
+        button: 'var(--radius-button)',
       },
       boxShadow: {
         soft: '0 30px 80px -30px rgba(0,0,0,.55)',

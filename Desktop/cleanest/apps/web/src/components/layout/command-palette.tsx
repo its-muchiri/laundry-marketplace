@@ -55,11 +55,11 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search pages and providers"
-        className="btn-secondary hidden md:inline-flex items-center gap-2 px-3"
+        className="btn-secondary hidden md:inline-flex items-center gap-2 px-3 py-2"
       >
-        <Search className="h-4 w-4" />
-        <span className="text-foreground-muted">Search</span>
-        <kbd className="ml-1 rounded border border-border bg-surface px-1.5 py-0.5 text-xs text-foreground-muted">
+        <Search className="h-5 w-5" />
+        <span className="text-label-secondary">Search</span>
+        <kbd className="ml-1 rounded border border-separator bg-surface-raised px-2 py-1 text-label-sm text-label-secondary">
           Ctrl K
         </kbd>
       </button>
@@ -70,7 +70,7 @@ export function CommandPalette() {
           <CommandGroup heading="Go to">
             {pages.map((page) => (
               <CommandItem key={page.href} onSelect={() => go(page.href)}>
-                <page.icon className="mr-2 h-4 w-4" />
+                <page.icon className="mr-2 h-5 w-5" />
                 {page.title}
               </CommandItem>
             ))}
@@ -81,9 +81,9 @@ export function CommandPalette() {
                 key={provider.id}
                 onSelect={() => go(`/providers/${provider.id}`)}
               >
-                <Shirt className="mr-2 h-4 w-4" />
+                <Shirt className="mr-2 h-5 w-5" />
                 {provider.name}
-                <span className="ml-2 text-xs text-foreground-muted">
+                <span className="ml-2 text-sm text-label-secondary">
                   {provider.area}
                 </span>
               </CommandItem>
